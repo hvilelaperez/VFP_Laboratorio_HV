@@ -1,0 +1,3 @@
+tisqm                                                                                                                                                 
+[LOCATION]                                                                                                                                            
+IP=LOCALHOST                                                                                                                                          

@@ -1,0 +1,61 @@
+
+
+lnHandle = SQLSTRINGCONNECT(lcStringCnxRemoto)
+    =SQLEXEC(lnHandle,"select * from clientes where codcli=?vbuscar1 ","nombrecli")        
+SQLDISCONNECT(lnHandle)   
+SELECT * FROM ABONOS INTO CURSOR ABONO   
+
+
+lnHandle = SQLSTRINGCONNECT(lcStringCnxRemoto)
+   =SQLEXEC(lnHandle,"select * from ctactes ","ctactes")        
+SQLDISCONNECT(lnHandle)   
+
+
+SELECT MUESTRAVENTAS
+INDEX ON ALLTRIM(CODIGOCL)+ALLTRIM(CODIGOCO) TAG ORDENA
+
+lnHandle = SQLSTRINGCONNECT(lcStringCnxRemoto)
+  TEXT TO LCADE NOSHOW
+    INSERT INTO DCCORDENES(NORDEN,CODICOLOR,CONDICION,COLOR,DESARROLLA) VALUES(?VNORDEN,?VCODI,?VCONDI,?VNOMB,?VDESA)                                                                                                                     
+  ENDTEXT         
+=SQLEXEC(lnHandle,LCADE)                                                                                                                         
+SQLDISCONNECT(lnHandle)                                                                              
+
+lnHandle = SQLSTRINGCONNECT(lcStringCnxRemoto)
+TEXT TO LCADENA2 NOSHOW
+   UPDATE ORDENES SET FECHAIMP=?VGRABA1,HORAIMP=?VGRABA2,NUMIMP=?VGRABA3 WHERE ID=?VID                              
+ENDTEXT 
+=SQLEXEC(lnHandle,LCADENA2)                        
+SQLDISCONNECT(lnHandle)                                                                                                                                                                                                                               
+
+lnHandle = SQLSTRINGCONNECT(lcStringCnxRemoto)
+TEXT TO LCADENA2 NOSHOW
+   DELETE FROM PRINCIPAL WHERE NUMIMP=?V1                                     
+ENDTEXT              
+=SQLEXEC(lnHandle,LCADENA2)                                     
+SQLDISCONNECT(lnHandle)                                                                          
+
+
+lnHandle=SQLSTRINGCONNECT(lcStringCnxRemoto)          
+    =SQLEXEC(lnHandle,"select IF(MAX(numero) IS NULL,1,MAX(NUMERO)+1) as numeromax from sobrepagos ","nummax")        
+    THISFORMSET.FORM9.TXTSOBREPAGO.VALUE=PADL(nummax.numeromax,6,"0")
+SQLDISCONNECT(lnHandle)            
+
+
+SELECT * FROM ABONOS INTO CURSOR ABONO   
+IF _TALLY=0
+   WAIT WINDOW "NO SE ENCONTRO"
+
+TEXT TO LCADENA2AL NOSHOW
+  (TIPLIB,NUMSEC,MES,ANO,FECDOC,TIPDOC,SEPARA1,SERIEDUA,ANODUA,NUMERO,NUMDOC,TIPOAPLI,SERIEAPLI,NUMAPLI,FECHAAPLI,APLICAR,NUMDETRA,FECHADETRA,MONDETRA,
+  CODPRV,JMON,ADVAL,FLETE,BRUTO,BRUTO1,NOGRA,IGV,NETO,ADVALSOL,FLETESOL,BRUTOSOL,BRUTOSOL1,NOGRASOL,IGVSOL,NETOSOL,TIPCAM,GLOSA,SALDO,PLAVVTA,PLAVVTA1,
+  PLAVVTA2,PLAVVNG,PLAADVA,PPAG,EXIP,MERC,MUES,TO42,PEDPRI,PEDPAR,NUMADE,MONADE,TCAADE,ABOADE,IMPOR,RUCPRV,NOMPRV) 
+  VALUES(?V1,?V2,?V3,?V4,?V5,?V6,?V7,?V8,?V9,?V10,?V11,?V12,?V13,?V14,?V15,?V16,?V17,?V18,?V19,?V20,?V21,?V22,?V23,?V24,?V25,?V26,?V27,?V28,?V29,?V30,?V31,
+  ?V32,?V33,?V34,?V35,?V36,?V37,?V38,?V39,?V40,?V41,?V42,?V43,?V44,?V45,?V46,?V47,?V48,?V49,?V50,?V51,?V52,?V53,?V54,?V55,?V56,?V57)                           
+ENDTEXT   
+
+UPDATE `conta2012` SET ASRCCCTA="10611" WHERE TIPLIB="BI" AND MES=5 AND ASRCTDOC="O" AND ASRCCCTA="10411" AND ASRCIMPO>100000 AND ASRCSIGN="-"
+
+DO FORM (HOME(1) + 'Tools\Filer\Filer.scx')
+
+Select a.tipotrabajo, a.norden, a.fecha, a.fechafin, a.ctipo, a.motivoanula, b.norden, b.nsola, b.fechafin, b.fechaing1, b.fechaing2, b.desarrolla from ccordenes a, dccordenes b where a.norden=b.norden and a.fechafin="0000-00-00" and nsola<>0
